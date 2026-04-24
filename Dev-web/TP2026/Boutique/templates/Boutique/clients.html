@@ -1,0 +1,40 @@
+{% extends 'Boutique/base.html' %}
+{% block content %}
+<h2>Liste des Clients</h2>
+{# Le bouton Ajouter n'est visible que pour Vendeur et Administrateur #}
+{% if perms.Boutique.add_client %}
+<a href="{% url 'ajouter_client' %}" style='background:green; color:white; padding:10px; text-decoration:none;'>
+    + Ajouter Client
+</a><br><br>
+{% endif %}
+
+<table border='1' width='100%'>
+    <tr>
+        <th>Nom</th>
+        <th>Ville</th>
+        <th>Actions</th>
+    </tr>
+    {% for c in clients %}
+    <tr>
+        <td><a href="{% url 'client_commandes' c.ncli %}">{{ c.nom|upper }}</a></td>
+        <td>{{ c.localite }}</td>
+        <td>
+            {# Bouton Modifier : visible pour Vendeur et Administrateur #}
+            {% if perms.Boutique.change_client %}
+            <a href="{% url 'modifier_client' c.ncli %}">✏️ Modifier</a>
+            {% endif %}
+
+            {# Bouton Supprimer : visible UNIQUEMENT pour Administrateur #}
+            {% if perms.Boutique.delete_client %}
+            | <a href="{% url 'supprimer_client' c.ncli %}" style='color:red;'>🗑️ Supprimer</a>
+            {% endif %}
+
+            {# Message si aucune action n'est permise #}
+            {% if not perms.Boutique.change_client and not perms.Boutique.delete_client %}
+            <span style='color:grey;'>👁️ Lecture seule</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

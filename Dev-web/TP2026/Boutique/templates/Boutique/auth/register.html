@@ -1,0 +1,12 @@
+{% extends 'Boutique/base.html' %}
+{% block title %}inscription{% endblock %}
+{% block content %}
+<h2>Creer un compte</h2>
+<form method="POST">
+    {% csr_tocken %}
+    {{ forms.as_p}}
+    <button type="submit">S'inscrire</button>
+    <a href="{ % url 'connexion' %}">Deja inscrit ? Se connecter</a>
+</form>
+{% endblock %}
+

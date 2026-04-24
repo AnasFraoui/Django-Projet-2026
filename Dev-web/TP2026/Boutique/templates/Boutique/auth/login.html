@@ -1,0 +1,11 @@
+{% extends 'Boutique/base.html' %}
+{% block title %}Connexion{% endblock %}
+{% block contenet %}
+<h2>Se connecter</h2>
+<form method="POST">
+    {% csrf_tocken %}
+    {{form.as_p}}
+    <button type="submit">Connexion</button>
+    <a href ={% url''register' %}>Pas encore de compte ? s'inscrire</a>
+</form>
+{% endblock %}

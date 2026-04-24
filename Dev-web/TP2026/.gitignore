@@ -4,3 +4,4 @@ __pycache__/
 *.log
 myenv/
 venv/
+db.sqlite3
